@@ -433,7 +433,7 @@ const blog = defineCollection({
         ("/src/assets/...") or an absolute URL. Absent = the post
         thumbnail (if any) is used, else the theme-wide seo.og_image. */
     ogImage: z.string().optional(),
-    layout_style: z.enum(['standard', 'science']).optional(),
+    layout_style: z.enum(['standard', 'magazine']).optional(),
   }).superRefine((data, ctx) => {
     // If thumbnail is present, require attribution fields
     if (data.thumbnail) {

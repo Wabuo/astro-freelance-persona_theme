@@ -11,7 +11,24 @@ import { figureQuerySchema, generateFigureStyle, buildCaptionChildren, buildAttr
  */
 export default function rehypeFigures() {
   return (tree: any, file: any) => {
-    function walk(node: any) {
+    function walk(node: any, insideFigure = false) {
+      const isImage = node.type === 'element' &&
+        node.tagName === 'img' &&
+        typeof node.properties?.src === 'string' &&
+        /\.(png|jpe?g|webp|avif|gif|svg)(\?|$)/i.test(node.properties.src);
+      if (isImage && !insideFigure && typeof node.properties?.srcQuery !== 'string') {
+        // Plain markdown image (no ?query params): rendered bare, without the
+        // theme's figure card, attribution overlay or float handling. Nudge
+        // towards the theme's image paths — soft warning, never an error.
+        const fileInfo = file?.path ? ` in ${file.path}` : '';
+        console.warn(
+          `[rehypeFigures] Plain markdown image "${node.properties.src}"${fileInfo} misses the theme's ` +
+          'figure treatment (attribution overlay, floats, caption card, consistent styling). ' +
+          'Use the <Figure> component in MDX, or the query syntax ' +
+          '![alt](src?img_alt=…&credit=…&license=…&float=…) so the theme (and Astro\'s image ' +
+          'pipeline) can do their thing — see docs/features/rich-figures.md.'
+        );
+      }
       if (
         node.type === 'element' &&
         node.tagName === 'img' &&
@@ -156,24 +173,32 @@ export default function rehypeFigures() {
 
         const overlayNode = !isCaptionActive ? buildAttributionOverlay(paramsObj) : null;
 
+        // Wrap media + attribution overlay in a relative container so the
+        // overlay anchors to the image itself, not to the figure card
+        // (whose bottom padding would otherwise park the credit below it).
+        const mediaWrapperNode = {
+          type: 'element',
+          tagName: 'div',
+          properties: { class: 'post-figure-media' },
+          children: overlayNode ? [mediaNode, overlayNode] : [mediaNode]
+        };
+
         const figureStyle = generateFigureStyle(paramsObj);
 
         node.tagName = 'figure';
         node.properties = {
           style: figureStyle,
-          class: 'post-figure'
+          class: paramsObj.width === 'full' ? 'post-figure post-figure--full' : 'post-figure'
         };
 
-        const figureChildren = [mediaNode];
-        if (figcaptionNode) figureChildren.push(figcaptionNode);
-        if (overlayNode) figureChildren.push(overlayNode);
-
-        node.children = figureChildren;
+        node.children = figcaptionNode
+          ? [mediaWrapperNode, figcaptionNode]
+          : [mediaWrapperNode];
       }
 
       if (node.children) {
         for (const child of node.children) {
-          walk(child);
+          walk(child, node.tagName === 'figure' || insideFigure);
         }
       }
     }

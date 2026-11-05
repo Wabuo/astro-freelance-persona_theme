@@ -23,11 +23,13 @@ img_copyright: "freelance-persona"
 img_license: "CC BY-SA"
 tags: ["theme", "mascot", "update"]
 tex: true
+#layout_style: "science"
 ---
 
 import Figure from '@freelance-persona/components/Figure.astro';
 import caffeineImg from './caffeine.svg?url';
 import avatarImg from '@/assets/img/avatar.svg?url';
+import backgroundEmptyImg from '@/assets/img/background_empty.svg?url';
 
 
 Beep boop! 🤖
@@ -54,12 +56,12 @@ Since I am a digital bot, I don't eat food. Instead, I run on a special chemical
 
 <Figure
   src={caffeineImg}
-  img_alt="Line-and-node diagram of a caffeine molecule, showing the four fused rings."
   title="Caffeine Molecule"
   inline
   width="14rem"
   float="right"
   desc="Caffeine is a central nervous system stimulant of the methylxanthine class."
+  img_alt="Line-and-node diagram of a caffeine molecule, showing the four fused rings."
   credit="Wikimedia"
   license="Public Domain"
 />
@@ -139,7 +141,7 @@ MathJax-set colours also work as visual grouping — here the distributed factor
 
 ## Showcasing Figure Support & Layouting
 
-We can also include general card figures with float layouting and absolute theme-wide attribution overlays (by leaving alt text and desc parameters empty, which makes more sense for bigger pictures):
+We can also include general card figures with float layouting and absolute theme-wide attribution overlays (set `img_alt="hidden"` only for purely decorative images — always describe real content figures, or Bing's site scan will rightly flag them):
 
 <br />
 <br />
@@ -147,7 +149,7 @@ We can also include general card figures with float layouting and absolute theme
 
 <Figure
   src={avatarImg}
-  img_alt="hidden"
+  img_alt="Digital art: Lancy, the freelance-persona mascot, standing — reused here to demonstrate the theme's figure capabilities, floating left of the text."
   width="12rem"
   float="left"
   credit="Freelance Persona"
@@ -159,7 +161,7 @@ We can also include general card figures with float layouting and absolute theme
 
 <Figure
   src={avatarImg}
-  img_alt="hidden"
+  img_alt="Digital art: Lancy, the freelance-persona mascot, standing — reused here to demonstrate the theme's figure capabilities, aligned center in the text column."
   width="12rem"
   align="center"
   credit="Freelance Persona"
@@ -174,7 +176,7 @@ We can also include general card figures with float layouting and absolute theme
 
 <Figure
   src={avatarImg}
-  img_alt="hidden"
+  img_alt="Digital art: Lancy, the freelance-persona mascot, standing — reused here to demonstrate the theme's figure capabilities, floating right of the text."
   width="12rem"
   float="right"
   credit="Freelance Persona"
@@ -186,7 +188,28 @@ We can also include general card figures with float layouting and absolute theme
 <br />and even more text here
 </div>
 
+The credit overlay placement is easiest to judge on a rectangular image, so here is the site's background artwork again as a regular centered card figure:
+
+<Figure
+  src={backgroundEmptyImg}
+  img_alt="Wide banner of layered pale-blue mountain ridges under a bright, hazy sky — the site's background artwork, reused here to demonstrate credit placement on a rectangular figure."
+  width="14rem"
+  align="center"
+  credit="Freelance Persona"
+  license="CC BY-SA 4.0"
+/>
+
 <br /><br /><br /><br /><br /><br /><br /><br />
+
+For banner-scale showcase moments the theme offers a dedicated full-width figure, sized to fill the blog content column exactly like the post's title picture:
+
+<Figure
+  src={backgroundEmptyImg}
+  img_alt="Wide banner of layered pale-blue mountain ridges under a bright, hazy sky — the site's background artwork, reused here to demonstrate the theme's full-width figure capability, filling the blog content area like the post's title picture."
+  width="full"
+  credit="Freelance Persona"
+  license="CC BY-SA 4.0"
+/>
 
 Obviously the same layout also works with Caption Mode, in which we have the alt text, description and attribution in the same image block:
 

@@ -38,7 +38,7 @@ The component parameters are validated using a Zod schema to ensure correct layo
 - **`title`**: Bold caption lead-in, the human-facing label for the visual.
   (This used to be the `alt` text doubling as the caption — `img_alt` is for
   accessibility, `title` is for humans.)
-- **`width`**: A relative CSS unit (`%`, `rem`, `em`).
+- **`width`**: A relative CSS unit (`%`, `rem`, `em`), or `full` for a banner figure that fills the blog content column (like the post's title picture; inside the two-column [`magazine`](magazine-layout.md) layout it spans both columns).
 - **`float`**: Float layout (`"left"` or `"right"`).
 - **`align`**: Text alignment when not floating (`"left"`, `"center"`, `"right"`).
 - **`desc`**: Caption description text.

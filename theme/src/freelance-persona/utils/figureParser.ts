@@ -9,11 +9,21 @@ const relativeCSSUnitRegex = /^\d+(?:\.\d+)?(?:rem|em|%)$/;
 
 export const figureQuerySchema = z.object({
   inline: z.boolean().optional(),
+  /** 'full' = intentional full-bleed figure extending to the page edges. */
   width: z.string().optional().refine(
-    (val) => !val || relativeCSSUnitRegex.test(val),
-    { message: "Width must be a relative CSS unit (rem, em, or %)" }
+    (val) => !val || val === 'full' || relativeCSSUnitRegex.test(val),
+    { message: "Width must be a relative CSS unit (rem, em, or %) or 'full' for a full-width figure" }
   ),
-  float: z.enum(['left', 'right']).optional(),
+  float: z.enum(['left', 'right'], {
+    errorMap: (issue, ctx) =>
+      issue.code === 'invalid_enum_value' && ctx.data === 'center'
+        ? {
+            message:
+              'float="center" is not supported: floating text around a centered block is unmaintainable. ' +
+              'For a centered figure use align="center" instead (does not support floating text).'
+          }
+        : { message: "float accepts only 'left' or 'right' (for a centered figure, see align=\"center\")" }
+  }).optional(),
   align: z.enum(['left', 'center', 'right']).optional(),
   desc: z.string().optional(),
   credit: z.string().optional(),
@@ -38,6 +48,14 @@ export type FigureParams = z.infer<typeof figureQuerySchema>;
  * Generates the inline style string for the figure block based on parameters.
  */
 export function generateFigureStyle(params: FigureParams): string {
+  if (params.width === 'full') {
+    // Intentional full-width ("banner") figure: fills the blog content column
+    // exactly like the post's title picture. No viewport breakout — the
+    // article column is already as wide as a banner needs to be. Inline style
+    // keeps Figure.astro and the rehype markdown-image path uniform; the
+    // .post-figure--full class carries column-span (magazine multi-column).
+    return 'max-width: 100%; box-sizing: border-box; display: block; float: none; width: 100%; margin: 1.5rem 0;';
+  }
   let style = 'max-width: 100%; box-sizing: border-box;';
   if (params.width) {
     style += ` width: ${params.width};`;

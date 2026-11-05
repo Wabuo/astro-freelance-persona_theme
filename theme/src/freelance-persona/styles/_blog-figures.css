@@ -17,12 +17,22 @@
 
   /* Inherit and include theme attribution overlay styles */
 
-  /* Custom override to move attribution statically below the image */
+  /* The media wrapper anchors the attribution overlay to the image itself —
+     without it, the absolute overlay would sit in the card's bottom padding,
+     visually below the image. */
+  .post-figure-media {
+    position: relative;
+  }
+
+  /* Attribution now overlays the image itself, same as .post-img /
+     the hero. (Reverted 2026-11: the old "static, below the image"
+     treatment is preserved below for easy A/B comparison.)
   .img-attribution {
     position: static;
     margin-top: 1rem;
     align-items: flex-end;
   }
+  [end revert-easy] */
 
   /* Media elements (SVG or Img) */
   svg,
@@ -81,7 +91,10 @@
     }
   }
 
-  /* Responsive layout: clear floats on mobile viewports (< 576px) */
+  /* Desktop-style figure scaling on mobile, too (desktop text columns are
+     already ~phone-landscape shaped, so declared figure sizes carry over
+     1:1). The old <576px "full-width float collapse" is kept below, out,
+     for easy A/B comparison — delete once the new style is confirmed.
   &[style*="float: left"],
   &[style*="float:left"] {
     @media (max-width: 576px) {
@@ -100,5 +113,15 @@
       width: 100% !important;
       margin: 1.5rem 0 !important;
     }
+  }
+  [end revert-easy] */
+
+  /* Intentional full-width figure (width="full"): breaks out of the prose
+     column to the page edges. width/margins come in via inline style from
+     generateFigureStyle; this class only carries what inline styles can't:
+     escaping CSS multi-column layout (magazine-layout) and hardening float. */
+  &.post-figure--full {
+    column-span: all !important;
+    float: none !important;
   }
 }

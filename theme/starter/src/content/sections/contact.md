@@ -26,7 +26,7 @@ contact_items:
     icon: bi bi-geo-alt
     type: address
 
-# If you dont want a section, just delete it.
+# If you don't want a section, just delete it.
   - label: Phone
     value: theme_phone
     icon: bi bi-phone

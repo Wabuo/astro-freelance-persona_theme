@@ -97,7 +97,7 @@ mobile_image_object_position: "84% 0" # Horizontal focus (84% = Right side)
 #hero_typing_text: "a Zola Theme, a Resume, a Portfolio, a Blog"
 
 # background_image: "../../assets/img/background.jpg"  <-- Uncomment to use specific file and filetype.
-# Right now it will take any background.suported_image_file_type it finds
+# Right now it will take any background.supported_image_file_type it finds
 # following this logic // Priority: JPG > PNG > WEBP > SVG > Others 
 
 # -----------------------------------------------------------------------------

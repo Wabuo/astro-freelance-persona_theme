@@ -54,11 +54,21 @@ test.describe('Image alt text (img_alt)', () => {
         }
     });
 
-    test('Decorative figure (img_alt="hidden") is aria-hidden', async ({ page }) => {
+    test('Content figures render meaningful alt text and stay exposed', async ({ page }) => {
         await page.goto('/posts/lancy-intro/');
-        const decorative = page.locator('.post-figure .figure-img[aria-hidden="true"]');
-        // The starter fixture carries layout-demo figures marked hidden.
-        await expect(decorative.first()).toHaveAttribute('alt', '');
+        const figures = page.locator('.post-figure .figure-img');
+        await expect(figures.first()).toBeVisible();
+
+        const count = await figures.count();
+        expect(count).toBeGreaterThan(0);
+
+        for (const figure of await figures.all()) {
+            const src = await figure.getAttribute('src');
+            const alt = await figure.getAttribute('alt');
+            expect(alt?.trim(), `Figure ${src ?? '(unknown source)'} must have meaningful alt text`).toBeTruthy();
+            expect(alt?.trim().toLowerCase()).not.toBe('hidden');
+            await expect(figure).not.toHaveAttribute('aria-hidden', 'true');
+        }
     });
 
     test('Component fallback keeps alt meaningful when frontmatter is absent', async ({ page }) => {

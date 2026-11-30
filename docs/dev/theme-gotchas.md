@@ -165,6 +165,12 @@ Recurring traps for agents working in `theme/`. This is not an operations runboo
 - **Current rule:** Keep the shared-cache model. Check the resolved `@playwright/test`/`playwright` version and run the version-matched project install `bun run playwright:install`, which uses the playground's project-resolved CLI. Starter test scripts also self-provision. Do not vendor browsers into the theme or starter. Avoid unscoped `bunx playwright install`, which may resolve another version and provision the wrong browser set.
 - **Sources:** [root `package.json`](../../package.json), [starter `package.json`](../../theme/starter/package.json), [`playwright.config.ts`](../../theme/starter/playwright.config.ts), [`bun.lock`](../../bun.lock).
 
+### Chromium normalizes flex alignment computed values
+
+- **Problem:** Chromium's flow-alignment serialization can report `flow-start` for a declared `justify-content: flex-start` (and `flow-end` for `flex-end`), while Firefox may report the physical keyword. Exact-string `toHaveCSS('justify-content', 'flex-start')` assertions then fail even though the layout is equivalent.
+- **Current rule:** Assert semantic equivalents (`flex-start | flow-start | start`, `flex-end | flow-end | end`) or inspect geometry. Do not pin one browser engine's computed-value serialization in cross-browser tests.
+- **Sources:** [`hero-config.spec.ts`](../../theme/starter/testing/tests/hero-config.spec.ts), [WPT flow-start/end serialization](https://github.com/web-platform-tests/wpt/blob/master/css/css-align/flow-start-and-end-serialization.html), [MDN: `justify-content`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/justify-content).
+
 ### Declared peer support is not the same as repository validation
 
 - **Problem:** The package peers on Astro `^6.0.0 || ^7.0.0`, while repository validation overrides Astro to the 7.4 line. Using a newer Astro-only API can silently narrow support. UnoCSS, its Astro integration, and Wind4 can also change reset/layer output if their versions drift apart.

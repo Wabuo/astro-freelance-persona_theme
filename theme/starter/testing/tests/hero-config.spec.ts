@@ -66,8 +66,11 @@ test.describe('Hero Configuration', () => {
         await page.goto('/');
 
         const configAlign = heroConfig.mobile_text_align;
-        const expectedJustify = configAlign === 'center' ? 'center' :
-            configAlign === 'right' ? 'flex-end' : 'flex-start';
+        // Chromium and Firefox serialize equivalent logical alignment values
+        // differently (for example flex-start vs flow-start). Assert the
+        // alignment semantics rather than one browser's computed-value spelling.
+        const expectedJustify = configAlign === 'center' ? /^center$/ :
+            configAlign === 'right' ? /^(flex-end|flow-end|end)$/ : /^(flex-start|flow-start|start)$/;
 
         // 1. Check Flex Container Alignment (Typing Wrapper)
         const typingWrapper = page.locator('.hero .typing-wrapper');

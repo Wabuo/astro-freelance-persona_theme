@@ -73,8 +73,8 @@ const mobilePos = new Map(
 );
 // Static per-card rules — deliberately NOT inline styles: the reveal
 // engine rewrites the wrappers' style attribute at runtime, which
-// silently drops custom properties from it (see AGENT.md). CSS rules
-// cannot be clobbered that way.
+// silently drops custom properties from it (see
+// docs/dev/theme-gotchas.md). CSS rules cannot be clobbered that way.
 const phoneOrderCss = `@media (max-width: 767px) {
   ${features
     .map((_, i) => `.features-grid > .feature-group-wrapper:nth-child(${i + 1}) { order: ${mobilePos.get(i)}; }`)

@@ -58,7 +58,8 @@ features:
   one static CSS rule per card
   (`.features-grid > .feature-group-wrapper:nth-child(n) { order: k }`)
   inside a `@media (max-width: 767px)` block.
-- The rules are **not** inline styles: CSP (default on) blocks
-  server-rendered style attributes whenever any hash is present in
-  `style-src` — see AGENT.md's CSP gotcha.
+- The rules are **not** inline styles. The current CSP allows style
+  attributes via `style-src-attr`; see
+  [SECURITY.md](../../SECURITY.md#content-security-policy-meta-default-on) for
+  canonical CSP guidance.
 - The reveal-on-scroll stagger still follows the authored order.

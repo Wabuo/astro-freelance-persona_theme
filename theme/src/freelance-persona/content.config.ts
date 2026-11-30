@@ -6,7 +6,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-// Shared Attribution Schemas (AGENT.md Rule 9)
+// Shared Attribution Schemas (see docs/dev/theme-gotchas.md)
 const creditSchema = z.union([
   z.object({
     name: z.string(), // MANDATORY name

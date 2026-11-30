@@ -15,7 +15,7 @@ SPDX-License-Identifier: MIT
   → `/posts/split_and_treat`.
 - Folders are **organization only**. `BlogPost.astro` flattens content IDs
   (`post.id.split('/').pop()`), so nesting never shows up in the URL — see
-  AGENT.md "Flat Blog Routing".
+  [the post-routing gotcha](dev/theme-gotchas.md#post-folders-are-organizational-the-filename-is-the-url-slug).
 - There is **no `slug` frontmatter field**, by design. To change a URL,
   rename the file. One source of truth, and the ID → URL mapping stays
   trivial.

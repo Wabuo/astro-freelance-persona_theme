@@ -1,5 +1,11 @@
 # astro-freelance-persona_theme
 
+## 0.1.1-beta.9
+
+### Patch Changes
+
+- bae871d: Repair Playwright assertions for current figure alt text and cross-browser logical alignment serialization. Document signed-commit, PR, secret-scan, and changeset requirements, and align the git/Jujutsu pre-push changeset gates with CI, including development on a fork's main branch.
+
 ## 0.1.1-beta.8
 
 ### Patch Changes

@@ -310,6 +310,28 @@ Generate Baselines runs the playground's unrestricted `test` script with `--upda
 
 A green default PR check does not imply that the full suite or config matrix ran. `bun run test:release` is the comprehensive local release-validation command; current CI does not enforce that combined tier on every PR or publication.
 
+## Commit, push, and PR requirements
+
+These requirements come from the active GitHub ruleset, CI workflow, and repository hooks. A changeset is a push/PR gate, not a requirement for every individual commit.
+
+| Requirement | Enforced by | Exact rule |
+|---|---|---|
+| Signed commits | [main branch ruleset](../../.github/rulesets/main-branch-protection.json) | `main` requires signed commits. Local git/jj are configured for SSH signing; do not bypass it. |
+| Pull request | [main branch ruleset](../../.github/rulesets/main-branch-protection.json) | `main` requires a PR; direct pushes and force-pushes are blocked. The current ruleset requires zero approving reviews. |
+| Pending changeset on PRs | [CI Gatekeeper](../../.github/workflows/ci.yml) | Relevant non-bot PRs need at least one `.changeset/*.md` file other than `README.md`. Dependabot, Renovate, and `changeset-release/main` are exempt. The check is global: it does not prove the PR itself added a changeset. |
+| Pending changeset + pushed-diff check | [jj pre-push hook](../../.jj-hooks/pre-push.sh) | Every push, including development on a fork's `main`, requires at least one pending `.changeset/*.md` anywhere, matching CI. When pushed commits touch `theme/` or root `package.json`, the push must also add or modify a changeset in the pushed diff. |
+| Pending changeset on git pushes | [git pre-push hook](../../.githooks/pre-push) | Every push, including a fork's `main`, requires at least one pending changeset anywhere in `.changeset/`. |
+| Secret scan | [git pre-commit/pre-push hooks](../../.githooks/), [jj pre-push hook](../../.jj-hooks/pre-push.sh), CI | Betterleaks must be installed and pass. Never commit credentials, tokens, private keys, or production secrets. |
+| Validation | [CI Gatekeeper](../../.github/workflows/ci.yml) | Relevant PRs run a frozen install, playground setup, and `bun run check`. Visual tests run only when requested by label or manual dispatch; run the appropriate local tier before pushing. |
+
+For routine fixes in this single-maintainer repository, use a **patch** changeset. For a package-facing change, create it from the root and include it in the same push/PR:
+
+```sh
+bunx changeset
+```
+
+New or moved text files also need the SPDX headers described in [CONTRIBUTING.md](../../CONTRIBUTING.md). The Version Packages PR, not a normal feature/fix PR, owns package version and changelog updates.
+
 ### Changesets and versions
 
 For a package-facing change, create release metadata from the root:

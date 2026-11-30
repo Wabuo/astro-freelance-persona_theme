@@ -46,7 +46,7 @@ The authoritative definitions are in root `package.json`. Procedures, prerequisi
 - **Demo/template behavior and tests:** edit `theme/starter/`; copy intentional durable changes out of `playground/` back to their canonical starter paths.
 - **User documentation:** edit `docs/`; use `docs/features/` for feature behavior and `docs/decisions/` for durable architectural choices.
 - **Developer/agent reference:** [docs/dev/operations.md](docs/dev/operations.md) owns procedures; [docs/dev/theme-gotchas.md](docs/dev/theme-gotchas.md) owns recurring technical traps.
-- **Release intent:** add Changesets metadata. The Version Packages PR owns versions/changelogs; publication uses the version already in `theme/package.json` and does not bump it.
+- **Release intent:** add Changesets metadata. The Version Packages PR owns versions/changelogs; publication uses the version already in `theme/package.json` and does not bump it. Commit signing, PR protection, secret scanning, and the exact changeset gates are listed in the [commit/PR checklist](docs/dev/operations.md#commit-push-and-pr-requirements).
 
 Scoped contracts are at [theme/CONTEXT.md](theme/CONTEXT.md) and [theme/starter/CONTEXT.md](theme/starter/CONTEXT.md). They should name each area's inputs, outputs, and checks without duplicating this map or the developer runbooks.
 

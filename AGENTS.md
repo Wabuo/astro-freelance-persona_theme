@@ -37,7 +37,8 @@ Never rerun `bun run playground:setup` without explicit approval: it deletes/rec
 
 ## Docs and release
 - End-user docs belong in `docs/`; developer runbooks belong in `docs/dev/operations.md` and `docs/dev/theme-gotchas.md`. Keep this file and `CONTEXT.md` routing-only.
-- Package-facing changes need a `.changeset/*.md` (CI checks relevant PRs; create one with `bunx changeset`).
+- Before committing, pushing, or opening a PR, follow the [commit/PR checklist](docs/dev/operations.md#commit-push-and-pr-requirements): sign commits, scan for secrets, and satisfy the changeset gates.
+- Package-facing changes need a `.changeset/*.md` (use `bunx changeset`); non-bot PRs need at least one pending changeset even when the gate is global rather than per-PR.
 - Changesets' Version Packages PR owns versions/changelogs; keep the starter's theme dependency range aligned with `theme/package.json`.
 - Publishing a GitHub release publishes the existing `theme/package.json` version; it does not bump it.
 

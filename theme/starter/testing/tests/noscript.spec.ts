@@ -12,7 +12,7 @@ test.describe('NoScript / JS Disabled Fallback', () => {
     test('Homepage loads correctly without JS', async ({ page }) => {
         await page.goto('/');
 
-        // 1. Preloader shoud be HIDDEN
+        // 1. Preloader should be HIDDEN
         // The <noscript> tag sets #preloader { display: none !important }
         const preloader = page.locator('#preloader');
         await expect(preloader).toBeHidden();

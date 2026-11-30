@@ -1,0 +1,56 @@
+---
+# SPDX-FileCopyrightText: 2026 The freelance-persona_theme Project Contributors
+#
+# SPDX-License-Identifier: MIT
+
+title: "Magazine Layout Demo"
+date: 2026-11-06
+description: "Sample of the two-column magazine reading layout, exercising figure placement inside multi-column text."
+tags: ["theme", "layout", "demo"]
+layout_style: "magazine"
+tex: true
+---
+
+import Figure from '@freelance-persona/components/Figure.astro';
+import avatarImg from '@/assets/img/avatar.svg?url';
+import lancyBlogImg from '@/assets/img/lancy_blog.svg?url';
+
+## Why this sample exists
+
+This post exercises the `layout_style: "magazine"` frontmatter option: a two-column reading layout for denser, magazine-style posts (≥768px viewports; mobile stays single-column).
+
+Headings, blockquotes, tables and figures span both columns; body text runs in two columns like a printed paper.
+
+<Figure
+  src={avatarImg}
+  img_alt="Digital art: Lancy, the freelance-persona mascot, standing — reused here to demonstrate figure placement inside the magazine layout, floating left of the column text."
+  width="10rem"
+  float="left"
+  credit="Freelance Persona"
+  license="CC BY-SA 4.0"
+/>
+Figures with `float` flow beside the column text. This paragraph exists simply to wrap around the floated figure and demonstrate the inline text pairing behaviour in a two-column context.
+
+## Equations in columns
+
+The time-dependent Schrödinger equation:
+
+$$ i\hbar \frac{d}{dt} \ket{\psi(t)} = \hat H \ket{\psi(t)} $$
+
+And a bracket from the physics extension:
+
+$\braket{\psi|\hat H|\psi}$, $\qty(\frac{1}{2})^{n}$
+
+## Full-width banner inside the columns
+
+The figure below declares `width="full"` and therefore spans both columns with `column-span: all`, regardless of where it would otherwise land in the column flow:
+
+<Figure
+  src={lancyBlogImg}
+  img_alt="Digital art: Lancy, the freelance-persona mascot, standing beside a build log — reused here to demonstrate a full-width banner figure inside the two-column magazine layout."
+  width="full"
+  credit="Freelance Persona"
+  license="CC BY-SA 4.0"
+/>
+
+After the banner, the two-column flow resumes below it — this paragraph, the one above it and the equations should never be torn apart mid-block.

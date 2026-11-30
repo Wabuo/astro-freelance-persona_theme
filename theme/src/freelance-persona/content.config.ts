@@ -6,7 +6,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-// Shared Attribution Schemas (AGENT.md Rule 9)
+// Shared Attribution Schemas (see docs/dev/theme-gotchas.md)
 const creditSchema = z.union([
   z.object({
     name: z.string(), // MANDATORY name
@@ -433,7 +433,7 @@ const blog = defineCollection({
         ("/src/assets/...") or an absolute URL. Absent = the post
         thumbnail (if any) is used, else the theme-wide seo.og_image. */
     ogImage: z.string().optional(),
-    layout_style: z.enum(['standard', 'science']).optional(),
+    layout_style: z.enum(['standard', 'magazine']).optional(),
   }).superRefine((data, ctx) => {
     // If thumbnail is present, require attribution fields
     if (data.thumbnail) {

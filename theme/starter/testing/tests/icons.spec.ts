@@ -40,7 +40,7 @@ test.describe('Global Icon Fixes', () => {
             // Verification
             expect(computedStyle.userSelect).toBe('none');
 
-            // Note: caret-color might be 'rgba(0, 0, 0, 0)' or 'transparent' dependong on browser
+            // Note: caret-color might be 'rgba(0, 0, 0, 0)' or 'transparent' depending on browser
             // We mainly care about user-select here for the "text" behavior
         }
     });

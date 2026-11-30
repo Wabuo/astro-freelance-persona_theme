@@ -177,7 +177,7 @@ The starter template includes a Playwright test suite that validates your conten
 
 ```fish
 # Install Playwright browsers (first time only)
-bunx playwright install
+bun run playwright:install
 
 # Run all tests
 bun run test

@@ -265,11 +265,11 @@ export const themeConfig: PersonaConfig = {
     legal_address: "theme_address",
     legal_email: "theme_email",
     privacy_email: "privacy@example.com", // Used for privacy inquiries
-    legal_phone: "theme_phone", //can be empty if unaplicable
+    legal_phone: "theme_phone", //can be empty if inapplicable
     legal_note: "I love remote places. If I'm unavailable, I'm likely off-grid: flying, spelunking, or exploring. <br> Please write me an Email or SMS, and I'll reply upon my return to civilization.", // optional
-    business_license: "Sole Proprietor / Put your business license here", //can be empty if unaplicable
-    vat_id: "PUT YOUR VAT ID HERE", //can be empty if unaplicable
-    jurisdiction: "PersonaCity, Country", // can be empty if unaplicable
+    business_license: "Sole Proprietor / Put your business license here", //can be empty if inapplicable
+    vat_id: "PUT YOUR VAT ID HERE", //can be empty if inapplicable
+    jurisdiction: "PersonaCity, Country", // can be empty if inapplicable
     // DISCLAIMER / ADDITIONAL LEGAL TEXT
     // 1. Create a file in `src/content/legal/` (e.g. `disclaimer.md`)
     // 2. Set the ID here (e.g. "disclaimer").

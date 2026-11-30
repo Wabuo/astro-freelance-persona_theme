@@ -104,7 +104,7 @@ async function testConfig(configFile: string): Promise<TestResult> {
 
     // Start preview server
     // --host is REQUIRED: without it astro binds [::1] only and the
-    // localhost readiness poll (IPv4) never connects (AGENT.md gotcha).
+    // localhost readiness poll (IPv4) never connects (see docs/dev/operations.md).
     // --port is REQUIRED with TEST_PORT: `astro preview` always binds
     // 4321 by default, so the readiness poll on TEST_PORT would never
     // connect and every config would report "did not start in time".
